@@ -1,9 +1,14 @@
 {
-  "name": "factorio-recursive-search",
-  "version": "0.1.7",
-  "title": "Factorio Recursive Search",
-  "author": "Gal",
+  "name": "blueprint-library-search",
+  "version": "1.0.0",
+  "title": "Blueprint Library Search",
+  "author": "tal47, original mod by Gal Podlipnik",
+  "homepage": "https://github.com/tal47/factorio-recursive-search",
   "factorio_version": "2.1",
-  "dependencies": ["base >= 2.1.0"],
-  "description": "Recursive search UI for blueprint libraries."
+  "dependencies": [
+    "base >= 2.1.25",
+    "! recursive-blueprint-finder",
+    "! factorio-recursive-search"
+  ],
+  "description": "Search your whole blueprint library, including nested books and the shared game blueprints, and paste a result with one click. Based on Recursive Blueprint Finder by Gal Podlipnik."
 }

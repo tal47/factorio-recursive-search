@@ -1,6 +1,8 @@
-# Recursive Blueprint Finder
+# Blueprint Library Search
 
 A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search UI for your blueprint libraries, letting you instantly find any blueprint or book by name, description, tag, or entity count across all nested books.
+
+This is a maintained fork of [Recursive Blueprint Finder](https://github.com/galpodlipnik1/factorio-recursive-search) by Gal Podlipnik, released under the same MIT license. Do not enable both mods together.
 
 ## Features
 
@@ -21,7 +23,7 @@ A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search
 | Action                   | Binding                                                  |
 | ------------------------ | -------------------------------------------------------- |
 | Toggle the search window | `Ctrl + Shift + F` (configurable in Settings → Controls) |
-| Shortcut bar button      | Click **Recursive Blueprint Finder**                     |
+| Shortcut bar button      | Click **Blueprint Library Search**                     |
 
 - Type at least 2 characters to start searching.
 - Results show the blueprint icon, name, entity count, type tag, and full breadcrumb path.
@@ -34,7 +36,7 @@ A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search
 
 ### From the Factorio Mod Portal
 
-Search for **Recursive Blueprint Finder** in the in-game mod browser or on the [Factorio Mod Portal](https://mods.factorio.com/).
+Search for **Blueprint Library Search** in the in-game mod browser or on the [Factorio Mod Portal](https://mods.factorio.com/).
 
 ### Manual
 
@@ -44,8 +46,8 @@ Search for **Recursive Blueprint Finder** in the in-game mod browser or on the [
 
 ## Requirements
 
-- Factorio **2.1** or newer
-- Base mod **≥ 2.1.0**
+- Factorio **2.1.25** or newer
+- Base mod **≥ 2.1.25**
 
 ## Project Structure
 
@@ -75,9 +77,13 @@ Records whose contents the game has not transferred into the save yet are *previ
 
 If a name or icon can't be read directly, a slower warmup decodes the blueprint string into a temporary item stack (1 entry per tick), prioritizing visible results. Rows update in place.
 
+## Tests
+
+`python3 tests/run.py` runs the mod against a simulated Factorio API (needs `pip install lupa`).
+
 ## Version
 
-**0.1.7**
+**1.0.0**
 
 ## License
 

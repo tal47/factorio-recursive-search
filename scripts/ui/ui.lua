@@ -100,14 +100,6 @@ local function entry_display_name(entry)
   return util.fallback_name_text(entry.record_type)
 end
 
-local function entry_type_text(entry)
-  if entry.record_type == "blueprint-book" then
-    return {"rbf.tag-book"}
-  end
-
-  return {"rbf.tag-blueprint"}
-end
-
 local FALLBACK_SPRITE = {
   ["blueprint"] = "item/blueprint",
   ["blueprint-book"] = "item/blueprint-book"
@@ -338,7 +330,7 @@ function M.refresh(player)
   local back = toolbar and toolbar[M.names.back]
 
   if not query or not back then
-    error("Recursive Blueprint Finder UI is missing toolbar controls.")
+    error("Blueprint Library Search UI is missing toolbar controls.")
   end
 
   if query.text ~= (player_state.ui.query or "") then

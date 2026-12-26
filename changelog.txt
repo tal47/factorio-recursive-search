@@ -1,0 +1,14 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-26
+  Info:
+    - First release as Blueprint Library Search, based on Recursive Blueprint Finder by Gal Podlipnik.
+  Features:
+    - Searches your whole blueprint library, including blueprints not yet transferred into the save.
+    - Searches the shared game blueprints too and marks them as shared.
+    - Shows 50 results at a time, with a button to show more.
+  Bugfixes:
+    - Fixed that custom blueprint icons were never shown.
+    - Fixed missing letters in names taken from descriptions.
+    - Fixed that the hotkey also opened the prototype explorer.
+    - Fixed the detailed layout and the refresh icon.
