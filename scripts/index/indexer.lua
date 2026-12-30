@@ -18,7 +18,7 @@ local FALLBACK_NAME_MAX = 48
 local function is_indexable_record(record)
   return record
     and record.valid
-    and (record.type == "blueprint" or record.type == "blueprint-book")
+    and util.RECORD_TYPE_LABELS[record.type] ~= nil
 end
 
 -- Only fully transferred records can be exported or have entities read.
@@ -32,6 +32,11 @@ local function safe_read(record, key)
     return value, true
   end
   return nil, false
+end
+
+local function read_description(record)
+  local key = util.is_planner(record.type) and "planner_description" or "blueprint_description"
+  return util.trim((safe_read(record, key)))
 end
 
 local function safe_destroy_inventory(inventory)
@@ -139,7 +144,7 @@ local function create_temp_stack_from_record(record)
 end
 
 local function resolve_label_metadata(record, fallback_name, fallback_description)
-  local description = util.trim(record and record.blueprint_description)
+  local description = record and record.valid and read_description(record) or ""
   if description == "" then
     description = fallback_description or ""
   end
@@ -236,7 +241,7 @@ end
 
 local function append_entry(index_state, task, record)
   local is_preview = record.is_preview
-  local description = util.trim((safe_read(record, "blueprint_description")))
+  local description = read_description(record)
   local direct_name = read_direct_label(record)
   local _, label_readable = safe_read(record, "label")
   local icon_sprite = read_direct_icon(record)

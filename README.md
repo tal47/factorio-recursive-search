@@ -1,10 +1,10 @@
 # Recursive Blueprint Finder
 
-A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search UI for your blueprint libraries, letting you instantly find any blueprint or book by name, description, tag, or entity count across all nested books.
+A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search UI for your blueprint libraries, letting you instantly find any blueprint, book or planner by name, description, tag, or entity count across all nested books.
 
 ## Features
 
-- **Full-text search** across all blueprints and books, including deeply nested ones — searches name, description, breadcrumb path, and tags
+- **Full-text search** across all blueprints, books, deconstruction planners and upgrade planners, including deeply nested ones — searches name, description, breadcrumb path, and tags
 - **Blueprint icons** displayed per result, resolved from the blueprint's custom icon data
 - **Entity count** shown inline for each blueprint (e.g. `Iron Smelter (128)`)
 - **Browse mode** — click any book result to drill into its direct children
@@ -26,6 +26,7 @@ A [Factorio](https://www.factorio.com/) mod (v2.1+) that adds a recursive search
 - Type at least 2 characters to start searching.
 - Results show the blueprint icon, name, entity count, type tag, and full breadcrumb path.
 - Click a **blueprint** result to paste it into your cursor.
+- Click a **deconstruction planner** or **upgrade planner** result to hold it in your cursor.
 - Click a **book** result to browse its contents.
 - Use the **Back** button to navigate up the book hierarchy.
 - Click **Refresh** (↻) in the title bar to force a full index rebuild.
@@ -77,7 +78,7 @@ If a name or icon can't be read directly, a slower warmup decodes the blueprint 
 
 ## Version
 
-**0.1.7**
+**0.1.8**
 
 ## License
 

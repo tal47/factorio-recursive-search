@@ -87,8 +87,10 @@ function M.children(entries, parent_path_key, max_results)
   end
 
   table.sort(matches, function(left, right)
-    if left.record_type ~= right.record_type then
-      return left.record_type == "blueprint-book"
+    -- Books first; the other types are mixed and sorted by name
+    local left_is_book = left.record_type == "blueprint-book"
+    if left_is_book ~= (right.record_type == "blueprint-book") then
+      return left_is_book
     end
 
     if left.name ~= right.name then

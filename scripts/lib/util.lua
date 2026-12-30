@@ -63,12 +63,19 @@ function M.path_key(path)
   return table.concat(path, ".")
 end
 
-function M.fallback_name_text(record_type)
-  if record_type == "blueprint-book" then
-    return "[Unnamed Book]"
-  end
+M.RECORD_TYPE_LABELS = {
+  ["blueprint"] = "Blueprint",
+  ["blueprint-book"] = "Book",
+  ["deconstruction-planner"] = "Deconstruction Planner",
+  ["upgrade-planner"] = "Upgrade Planner"
+}
 
-  return "[Unnamed Blueprint]"
+function M.is_planner(record_type)
+  return record_type == "deconstruction-planner" or record_type == "upgrade-planner"
+end
+
+function M.fallback_name_text(record_type)
+  return "[Unnamed " .. (M.RECORD_TYPE_LABELS[record_type] or "Blueprint") .. "]"
 end
 
 function M.signal_to_sprite_path(signal)

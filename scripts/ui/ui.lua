@@ -100,17 +100,11 @@ local function entry_display_name(entry)
   return util.fallback_name_text(entry.record_type)
 end
 
-local function entry_type_text(entry)
-  if entry.record_type == "blueprint-book" then
-    return {"rbf.tag-book"}
-  end
-
-  return {"rbf.tag-blueprint"}
-end
-
 local FALLBACK_SPRITE = {
   ["blueprint"] = "item/blueprint",
-  ["blueprint-book"] = "item/blueprint-book"
+  ["blueprint-book"] = "item/blueprint-book",
+  ["deconstruction-planner"] = "item/deconstruction-planner",
+  ["upgrade-planner"] = "item/upgrade-planner"
 }
 
 local function entry_icon_sprite(entry)
@@ -127,7 +121,7 @@ end
 
 local function add_entry_button(scroll_pane, entry, suffix)
   local is_book = entry.record_type == "blueprint-book"
-  local type_label = is_book and "[Book]" or "[Blueprint]"
+  local type_label = "[" .. util.RECORD_TYPE_LABELS[entry.record_type] .. "]"
   if entry.path[1] == resolver.GAME_ROOT then
     type_label = type_label .. " [Shared]"
   end

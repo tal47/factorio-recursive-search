@@ -1,8 +1,9 @@
--- Blueprint placement. Exports a blueprint record to a temp stack and pastes
--- it into the player cursor via the clipboard.
+-- Record placement. Exports a record to a temp stack, then pastes a blueprint
+-- via the clipboard or puts a planner in the player cursor.
 
 ---@diagnostic disable: undefined-global
 local logger = require("scripts.lib.logger")
+local util = require("scripts.lib.util")
 
 local M = {}
 
@@ -21,7 +22,8 @@ function M.place_record(player, record)
     return false
   end
 
-  if record.type ~= "blueprint" then
+  local is_planner = util.is_planner(record.type)
+  if record.type ~= "blueprint" and not is_planner then
     logger.player(player, "placement.unsupported-record-type", {
       record_type = record.type
     })
@@ -64,9 +66,17 @@ function M.place_record(player, record)
   end
 
   ok = pcall(function()
-    player.clear_cursor()
-    player.add_to_clipboard(stack)
-    player.activate_paste()
+    if is_planner then
+      -- A temporary cursor item disappears when cleared instead of landing in
+      -- the inventory, like a pasted blueprint
+      if not player.clear_cursor() then error("cursor is not empty") end
+      if not player.cursor_stack.set_stack(stack) then error("cursor stack refused") end
+      player.cursor_stack_temporary = true
+    else
+      player.clear_cursor()
+      player.add_to_clipboard(stack)
+      player.activate_paste()
+    end
   end)
 
   destroy_inventory(inventory)
